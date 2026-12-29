@@ -1,5 +1,12 @@
 # cadence-icons
 
+## 1.9.1
+
+### Patch Changes
+
+- 6c12d3a: Update dependencies, clearing critical advisories in Next.js, Vite and Storybook, and
+  remove packages nothing used. `better-auth` is held on 1.6 until the 1.7 OAuth migration.
+
 ## 1.9.0
 
 ### Minor Changes

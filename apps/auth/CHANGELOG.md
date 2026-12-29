@@ -1,5 +1,21 @@
 # auth
 
+## 1.3.1
+
+### Patch Changes
+
+- 6c12d3a: Update dependencies, clearing critical advisories in Next.js, Vite and Storybook, and
+  remove packages nothing used. `better-auth` is held on 1.6 until the 1.7 OAuth migration.
+- 41d35fe: Upgrade Cypress to 15.21.2. Chrome 158 and later made `cypress run` stop with `* is not a valid URL` when it opened a second spec, which failed the smoke tests on every PR and hid most of the full E2E run on `main`.
+- 4f2568b: Fix the sign-up verification email linking to a 404. better-auth already passes an absolute verification URL; the auth service was prefixing its own base URL onto it (DBA-414).
+- 1fe23e8: After verifying their email, new users now land signed in to the app they started sign-up from (www or cadence-links), instead of signed out on www. Removes the `redirectAfterVerification` option, which better-auth never read.
+- Updated dependencies [ffc5989]
+- Updated dependencies [6c12d3a]
+  - analytics@0.4.0
+  - auth-permissions@1.1.2
+  - cadence-core@5.1.1
+  - cadence-icons@1.9.1
+
 ## 1.3.0
 
 ### Minor Changes
