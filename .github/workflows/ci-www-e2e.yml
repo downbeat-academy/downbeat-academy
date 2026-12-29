@@ -193,8 +193,9 @@ jobs:
     name: 'Full E2E Tests'
     runs-on: ubuntu-latest
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
-    # Without a limit, a hung Cypress holds the runner for GitHub's six-hour maximum.
-    timeout-minutes: 45
+    # A full run takes about 42 minutes. Without a limit, a hung Cypress holds the runner
+    # for GitHub's six-hour maximum.
+    timeout-minutes: 60
 
     env:
       # Throwaway, as in `smoke-tests`. The form specs submit the contact form, so a real
