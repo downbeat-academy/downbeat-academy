@@ -94,7 +94,6 @@ updates:
         patterns:
           - 'storybook'
           - '@storybook/*'
-          - 'chromatic'
         update-types: [minor, patch]
 
       testing:
@@ -176,7 +175,6 @@ updates:
           - 'classnames'
           - 'nanoid'
           - 'date-fns'
-          - 'string-hash'
         update-types: [minor, patch]
 
       # ------------------------------------------------------------------------------
