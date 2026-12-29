@@ -77,7 +77,7 @@
 		"@sanity/image-url": "^2.1.1",
 		"analytics": "workspace:^",
 		"auth-permissions": "workspace:^",
-		"better-auth": "^1.6.29",
+		"better-auth": "~1.6.35",
 		"cadence-core": "workspace:^",
 		"cadence-icons": "workspace:^",
 		"cadence-tokens": "workspace:^",
