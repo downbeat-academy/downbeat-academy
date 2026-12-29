@@ -193,6 +193,17 @@ jobs:
     name: 'Full E2E Tests'
     runs-on: ubuntu-latest
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    # A full run takes about 42 minutes. Without a limit, a hung Cypress holds the runner
+    # for GitHub's six-hour maximum.
+    timeout-minutes: 60
+
+    env:
+      # Throwaway, as in `smoke-tests`. The form specs submit the contact form, so a real
+      # key here would send real email on every push to main.
+      CI_RESEND_API_KEY: re_ci_smoke_test_key_not_real
+      # Without this and NEXT_PUBLIC_POSTHOG_DEBUG the app never starts PostHog on
+      # localhost, and every test in the analytics spec fails.
+      CI_POSTHOG_TOKEN: phc_ci_not_a_real_token
 
     services:
       postgres:
@@ -246,12 +257,14 @@ jobs:
           BETTER_AUTH_SECRET=${{ secrets.BETTER_AUTH_SECRET }}
           BETTER_AUTH_URL=http://localhost:3000
           NEXT_PUBLIC_PROJECT_URL=http://localhost:3000
-          RESEND_API_KEY=${{ secrets.RESEND_API_KEY }}
+          RESEND_API_KEY=${{ env.CI_RESEND_API_KEY }}
           NEXT_PUBLIC_SANITY_PROJECT_ID=${{ secrets.NEXT_PUBLIC_SANITY_PROJECT_ID }}
           NEXT_PUBLIC_SANITY_DATASET=${{ secrets.NEXT_PUBLIC_SANITY_DATASET }}
           NEXT_PUBLIC_SANITY_API_VERSION=${{ secrets.NEXT_PUBLIC_SANITY_API_VERSION }}
           SANITY_API_TOKEN=${{ secrets.SANITY_API_TOKEN }}
           SANITY_API_READ_TOKEN=${{ secrets.SANITY_API_READ_TOKEN }}
+          NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN=${{ env.CI_POSTHOG_TOKEN }}
+          NEXT_PUBLIC_POSTHOG_DEBUG=true
           EOF
 
           # Setup database schema, seed test data, and verify test users
@@ -288,7 +301,7 @@ jobs:
           DATABASE_URL: postgresql://postgres:test_password@localhost:5432/test_db
           DATABASE_URL_AUTH: postgresql://postgres:test_password@localhost:5432/test_db
           BETTER_AUTH_SECRET: ${{ secrets.BETTER_AUTH_SECRET }}
-          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RESEND_API_KEY: ${{ env.CI_RESEND_API_KEY }}
           # Localhost, not a deployed URL — this job builds and starts its own copy of the
           # app above, and pointing Cypress elsewhere would test something we did not build.
           BETTER_AUTH_URL: http://localhost:3000
