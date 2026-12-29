@@ -58,6 +58,7 @@
     "cadence-icons": "workspace:^",
     "cadence-tokens": "workspace:^",
     "classnames": "^2.5.1",
+    "jsdom": "^30.0.1",
     "playwright": "^1.62.1",
     "postcss": "^8.5.14",
     "postcss-preset-env": "^10.6.1",

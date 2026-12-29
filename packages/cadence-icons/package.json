@@ -45,6 +45,7 @@
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
     "@vitejs/plugin-react": "^6.0.1",
+    "jsdom": "^30.0.1",
     "postcss": "^8.5.14",
     "postcss-nesting": "^13.0.2",
     "rimraf": "^6.1.3",

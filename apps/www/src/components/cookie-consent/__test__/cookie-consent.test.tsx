@@ -28,8 +28,20 @@ function getBanner() {
 	return document.querySelector<HTMLElement>('[data-cy="cookie-consent"]')
 }
 
+// A display: none element cannot take focus, and jsdom enforces that. A browser
+// shows the banner with `showPopover`; the focus tests stand in for that by
+// overriding the UA rule, so they assert on a banner that is rendered.
+// `!important` because jsdom ranks UA and author rules by specificity alone.
+function showPopovers() {
+	const style = document.createElement('style')
+	style.dataset.testid = 'show-popovers'
+	style.textContent = '[popover] { display: block !important; }'
+	document.head.append(style)
+}
+
 describe('CookieConsent', () => {
 	afterEach(() => {
+		document.querySelector('[data-testid="show-popovers"]')?.remove()
 		document.cookie = `${CONSENT_COOKIE}=; Max-Age=0; Path=/`
 	})
 
@@ -121,6 +133,7 @@ describe('CookieConsent', () => {
 	})
 
 	it('moves focus to the banner when reopened, and back when closed', async () => {
+		showPopovers()
 		const user = userEvent.setup()
 		setConsentCookie('denied')
 		render(
@@ -140,6 +153,7 @@ describe('CookieConsent', () => {
 	})
 
 	it('does not take focus when it appears on arrival', () => {
+		showPopovers()
 		render(<CookieConsent />)
 
 		expect(getBanner()).not.toHaveFocus()
@@ -169,6 +183,7 @@ describe('CookieConsent', () => {
 	})
 
 	it('moves focus to <main> after choosing on arrival, instead of losing it', async () => {
+		showPopovers()
 		// Opened automatically, there is no trigger to return to; without a
 		// fallback the unmounted button would drop focus to <body>.
 		const user = userEvent.setup()
@@ -189,6 +204,7 @@ describe('CookieConsent', () => {
 	})
 
 	it('does not move focus if it was never inside the banner', () => {
+		showPopovers()
 		render(
 			<>
 				<CookieConsent />
@@ -209,6 +225,7 @@ describe('CookieConsent', () => {
 	})
 
 	it('takes focus when Cookie settings is used while it is already open', async () => {
+		showPopovers()
 		const user = userEvent.setup()
 		render(
 			<>
