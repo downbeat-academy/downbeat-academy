@@ -125,14 +125,6 @@ export default defineConfig({
 				}
 			})
 
-			// Fail fast in CI if too many tests fail
-			on('after:spec', (spec, results) => {
-				if (config.env.CI && results.stats.failures > 5) {
-					console.log('Too many failures, stopping test run')
-					process.exit(1)
-				}
-			})
-			
 			return config
 		},
 		// Test file patterns
