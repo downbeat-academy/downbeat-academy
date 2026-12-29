@@ -121,7 +121,7 @@
 		"@vitejs/plugin-react": "^6.0.1",
 		"@vitest/coverage-v8": "^4.1.6",
 		"bcryptjs": "^3.0.3",
-		"cypress": "^15.14.2",
+		"cypress": "^15.21.2",
 		"cypress-axe": "^1.7.0",
 		"drizzle-kit": "^0.31.10",
 		"ignore-loader": "^0.1.2",
