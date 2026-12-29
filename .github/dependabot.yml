@@ -97,7 +97,6 @@ updates:
           - 'drizzle-kit'
           - 'pg'
           - '@types/pg'
-          - 'postgres'
         update-types: [minor, patch]
 
       storybook:

@@ -414,9 +414,6 @@ importers:
       nanoid:
         specifier: ^6.0.0
         version: 6.0.2
-      postgres:
-        specifier: ^3.4.9
-        version: 3.4.9
       start-server-and-test:
         specifier: ^2.1.5
         version: 2.1.5
@@ -22625,7 +22622,7 @@ snapshots:
 
   jest-worker@27.5.1:
     dependencies:
-      '@types/node': 26.5.1
+      '@types/node': 25.7.0
       merge-stream: 2.0.0
       supports-color: 8.1.1
     optional: true
@@ -24450,7 +24447,8 @@ snapshots:
     dependencies:
       xtend: 4.0.2
 
-  postgres@3.4.9: {}
+  postgres@3.4.9:
+    optional: true
 
   posthog-js@1.467.3(@types/react@19.3.4)(react@19.3.1):
     dependencies:

@@ -124,7 +124,6 @@
 		"drizzle-kit": "^0.31.10",
 		"jsdom": "^30.0.1",
 		"nanoid": "^6.0.0",
-		"postgres": "^3.4.9",
 		"start-server-and-test": "^2.1.5",
 		"tsx": "^4.21.0",
 		"typescript": "^5.9.3",
