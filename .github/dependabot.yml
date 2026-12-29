@@ -28,6 +28,16 @@ updates:
       semver-minor-days: 14
       semver-major-days: 30
 
+    # better-auth treats minors as majors: 1.7.0 removed `genericOAuthClient` and moved
+    # the OAuth callback routes, which breaks sign-in unless every app and the registered
+    # redirect URIs move together. That is a migration (DBA-410), not a bump. Remove this
+    # once it lands. Security updates are not affected by `update-types` ignores.
+    ignore:
+      - dependency-name: 'better-auth'
+        update-types: ['version-update:semver-minor']
+      - dependency-name: '@better-auth/*'
+        update-types: ['version-update:semver-minor']
+
     # ------------------------------------------------------------------------------
     # GROUPING
     #
@@ -94,7 +104,6 @@ updates:
         patterns:
           - 'storybook'
           - '@storybook/*'
-          - 'chromatic'
         update-types: [minor, patch]
 
       testing:
@@ -176,7 +185,6 @@ updates:
           - 'classnames'
           - 'nanoid'
           - 'date-fns'
-          - 'string-hash'
         update-types: [minor, patch]
 
       # ------------------------------------------------------------------------------
@@ -208,6 +216,11 @@ updates:
       - dependencies
     cooldown:
       default-days: 7
+    # changesets/action v2 refuses to run against @changesets/cli v2 and silently stops
+    # releases; see the comment in release.yml. The two majors move together (DBA-411).
+    ignore:
+      - dependency-name: 'changesets/action'
+        update-types: ['version-update:semver-major']
     groups:
       actions:
         patterns:
