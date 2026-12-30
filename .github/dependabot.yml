@@ -41,6 +41,10 @@ updates:
       # bump looks green and can break releases. Both majors move together (DBA-411).
       - dependency-name: '@changesets/cli'
         update-types: ['version-update:semver-major']
+      # v9 is a rewrite: it drops useReactTable and the row-model getters DataTable is
+      # built on, so cadence-core does not compile against it. Remove this when migrating.
+      - dependency-name: '@tanstack/react-table'
+        update-types: ['version-update:semver-major']
       # Already at 25 while we run Node 22; newer majors only add types for APIs that are
       # missing at runtime. Change the major by hand, along with Node.
       - dependency-name: '@types/node'
