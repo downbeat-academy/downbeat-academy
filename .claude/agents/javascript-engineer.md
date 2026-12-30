@@ -37,8 +37,8 @@ color, spacing value, or font stack.
 
 **UI comes from `cadence-core` first.** Check its barrel (`src/index.ts`) before writing
 markup. If a primitive is missing, the right move is usually to add it to `cadence-core`,
-not to build it locally. `apps/auth` has local copies of `link`, `tabs`, `toast`, and
-`ui/button` — that is documented debt, not a pattern to follow.
+not to build it locally. The `link` and `ui/button` files in `apps/auth` and `www` are
+thin `next/link` adapters over `cadence-core`, not local implementations.
 
 **TypeScript strictness varies.** `www` and `auth` are `strict: false`; `cadence-links`,
 `cadence-core`, and `auth-permissions` are `strict: true`. Do not assume.
@@ -56,8 +56,9 @@ not to build it locally. `apps/auth` has local copies of `link`, `tabs`, `toast`
   it — password auth belongs to `apps/auth`.
 - **`src/lib/sanity/sanity.queries.ts` is a legacy monolith** duplicating queries that
   live properly in `src/lib/queries/`.
-- **Sentry and PostHog are both initialized in `instrumentation-client.ts`** — easy to
-  miss when debugging either.
+- **PostHog error tracking has two halves.** `instrumentation-client.ts` captures browser
+  exceptions (`capture_exceptions: true`); `onRequestError` in `instrumentation.ts`
+  captures server errors via `posthog-node`. Both are host-gated, so neither fires locally.
 
 Read `docs/adr/0002-known-gaps.md` before concluding something is an accident.
 

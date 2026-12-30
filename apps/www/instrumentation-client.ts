@@ -1,54 +1,11 @@
-// This file configures the initialization of Sentry on the client.
-// The config you add here will be used whenever a users loads a page in their browser.
-// https://docs.sentry.io/platforms/javascript/guides/nextjs/
-
-import * as Sentry from '@sentry/nextjs'
 import posthog from 'posthog-js'
 
 import {
 	POSTHOG_ALLOWED_HOSTS,
 	shouldInitPostHog,
 } from './src/lib/posthog/config'
-
-Sentry.init({
-	dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
-	environment: process.env.PROJECT_ENVIRONMENT,
-
-	// Adjust this value in production, or use tracesSampler for greater control
-	tracesSampleRate: 1,
-
-	// Setting this option to true will print useful information to the console while you're setting up Sentry.
-	debug: false,
-
-	replaysOnErrorSampleRate: 1.0,
-
-	// This sets the sample rate to be 10%. You may want this to be 100% while
-	// in development and sample at a lower rate in production
-	replaysSessionSampleRate: 0.1,
-
-	// Filter out non-actionable resource loading errors (e.g. font/stylesheet failures)
-	beforeSend(event) {
-		const message = event.exception?.values?.[0]?.value ?? ''
-		const target = (event.extra?.target as string) ?? ''
-
-		if (message === '<unknown>' && target.includes('head > link')) {
-			return null
-		}
-
-		return event
-	},
-
-	// You can remove this option if you're not planning to use the Sentry Session Replay feature:
-	integrations: [
-		Sentry.replayIntegration({
-			// Additional Replay configuration goes in here, for example:
-			maskAllText: true,
-			blockAllMedia: true,
-		}),
-	],
-})
-
-export const onRouterTransitionStart = Sentry.captureRouterTransitionStart
+import { applyPostHogConsent } from './src/lib/posthog/consent'
+import { readConsent, subscribeToConsent } from './src/lib/consent/consent'
 
 const posthogToken = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN
 const posthogDebug = process.env.NEXT_PUBLIC_POSTHOG_DEBUG === 'true'
@@ -64,11 +21,26 @@ if (
 		api_host: '/ingest',
 		ui_host: 'https://us.posthog.com',
 		defaults: '2026-01-30',
-		// Sentry owns exception capture. Running both pipelines duplicates every
-		// error across two vendors — see docs/architecture/infrastructure.md.
-		capture_exceptions: false,
+		// PostHog owns error tracking: uncaught errors and unhandled rejections
+		// are sent as `$exception` events. Server-side errors are captured
+		// separately by `onRequestError` in instrumentation.ts.
+		capture_exceptions: true,
 		debug: posthogDebug,
+		// Cookieless until the visitor accepts analytics cookies in the consent
+		// banner. Opted out by default + `on_reject` means a visitor who has not
+		// answered, or who declined, is still counted — with a privacy-preserving
+		// server-side hash and nothing stored on their device. Accepting switches
+		// to cookies and a persistent id. The choice itself lives in our own
+		// cookie (src/lib/consent), which `applyPostHogConsent` mirrors here.
+		//
+		// Cookieless events are dropped unless cookieless mode is also enabled
+		// in the PostHog project settings.
+		cookieless_mode: 'on_reject',
+		opt_out_capturing_by_default: true,
 	})
+
+	applyPostHogConsent(posthog, readConsent())
+	subscribeToConsent((status) => applyPostHogConsent(posthog, status))
 
 	// In debug mode only, put the instance on `window`. The module build of
 	// posthog-js does not do this (only the CDN snippet does), and without it

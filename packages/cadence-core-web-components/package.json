@@ -1,6 +1,6 @@
 {
   "name": "cadence-core-web-components",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "author": "Jory Tindall <jory@downbeatacademy.com>",
   "type": "module",
   "license": "UNLICENSED",
@@ -23,6 +23,7 @@
     "@storybook/addon-links": "^10.5.8",
     "@storybook/web-components": "^10.5.8",
     "@storybook/web-components-vite": "^10.5.8",
+    "jsdom": "^30.0.1",
     "serve": "^14.2.6",
     "storybook": "^10.5.8",
     "typescript": "^5.9.3",

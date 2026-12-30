@@ -1,6 +1,6 @@
 {
 	"name": "cadence-links",
-	"version": "1.2.3",
+	"version": "1.2.5",
 	"private": true,
 	"description": "URL shortener service for Downbeat Academy",
 	"author": "Jory Tindall <jory@downbeatacademy.com>",
@@ -20,7 +20,7 @@
 	"dependencies": {
 		"@hookform/resolvers": "^5.2.2",
 		"auth-permissions": "workspace:^",
-		"better-auth": "^1.6.29",
+		"better-auth": "~1.6.35",
 		"cadence-core": "workspace:^",
 		"cadence-icons": "workspace:^",
 		"cadence-tokens": "workspace:^",

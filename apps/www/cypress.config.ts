@@ -70,6 +70,14 @@ export default defineConfig({
 					const { cleanupTestUsers } = await import('./cypress/support/db-seed')
 					return await cleanupTestUsers()
 				},
+				async 'db:createDisposableUser'() {
+					const { createDisposableUser } = await import('./cypress/support/db-seed')
+					return await createDisposableUser()
+				},
+				async 'db:deleteUser'(id: string) {
+					const { deleteUserById } = await import('./cypress/support/db-seed')
+					return await deleteUserById(id)
+				},
 				async 'db:verify'() {
 					const { verifyTestUsers } = await import('./scripts/verify-test-users')
 					return await verifyTestUsers()
@@ -117,14 +125,6 @@ export default defineConfig({
 				}
 			})
 
-			// Fail fast in CI if too many tests fail
-			on('after:spec', (spec, results) => {
-				if (config.env.CI && results.stats.failures > 5) {
-					console.log('Too many failures, stopping test run')
-					process.exit(1)
-				}
-			})
-			
 			return config
 		},
 		// Test file patterns

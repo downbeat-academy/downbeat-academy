@@ -53,11 +53,10 @@ src/
 │   └── api/auth/[...all]/route.ts    the only API route
 ├── actions/          server actions — admin/, auth/, email/, profile/, each with __test__/
 ├── components/       folder-per-component, index.ts + *.module.css
-├── lib/              auth/, db/, sanity/, queries/, admin/, email/, posthog-server.ts
+├── lib/              auth/, db/, sanity/, queries/, admin/, email/, posthog/
 ├── hooks/  utils/  styles/  types/
 ├── proxy.ts          Next 16 middleware replacement (Node runtime)
-├── instrumentation.ts / instrumentation-client.ts
-└── sentry.{edge,server}.config.ts
+└── instrumentation.ts / instrumentation-client.ts
 ```
 
 ## Key patterns
@@ -106,8 +105,10 @@ Prefer `cadence-core` components. Where `www` has a local wrapper it aliases the
 
 ### Observability
 
-`instrumentation-client.ts` initializes **both** Sentry and PostHog — easy to miss when
-debugging either. PostHog uses `api_host: '/ingest'`, reverse-proxied by a `rewrites()`
+PostHog handles both analytics and error tracking (it replaced Sentry). Browser exceptions
+are captured by `capture_exceptions: true` in `instrumentation-client.ts` and by
+`global-error.jsx`; server errors by `onRequestError` in `instrumentation.ts`, through the
+`posthog-node` client in `src/lib/posthog/server.ts`. PostHog uses `api_host: '/ingest'`, reverse-proxied by a `rewrites()`
 rule in `next.config.js`.
 
 **PostHog does not run locally.** `shouldInitPostHog` (`src/lib/posthog/config.ts`) restricts
@@ -116,15 +117,28 @@ cannot pollute the project. If you are verifying instrumentation and expect to s
 `NEXT_PUBLIC_POSTHOG_DEBUG=true` — and unset it afterwards, because those events go to the
 production project. In development the console says which of the two reasons applied.
 
+**PostHog is cookieless until the visitor accepts the consent banner.** The choice is the
+`dba_analytics_consent` cookie, owned by `src/lib/consent` — read it with `readConsent()` or
+`useAnalyticsConsent()`, never from PostHog. `src/lib/posthog/consent.ts` keeps PostHog in step,
+and sign-out must go through `resetPostHogIdentity`, not a bare `posthog.reset()`, which would
+drop a visitor who accepted back to cookieless. Do not call `identify()` without checking consent.
+See [`../../docs/architecture/infrastructure.md`](../../docs/architecture/infrastructure.md#consent).
+
 `/ingest` is excluded from the `proxy.ts` matcher on purpose. The proxy does a full
 `auth.api.getSession()` database lookup for every path it matches; leaving `/ingest` in means one
 per analytics event.
 
 **Capture events through `src/lib/posthog/capture.ts`, never `posthog.capture` directly.** The
 wrapper types against the taxonomy in `packages/analytics`, so only real event names with their
-declared properties compile. `posthog.capture` accepts any string. `posthog.reset()` on sign-out
-(`components/navigation/main/header-navigation.tsx`) is a legitimate direct use — it is not a
-capture.
+declared properties compile. `posthog.capture` accepts any string. Sign-out calling
+`posthog.reset()` through `resetPostHogIdentity` (`components/navigation/main/header-navigation.tsx`)
+is a legitimate direct use — it is not a capture. The one server-side exception is `captureServerEvent` in `src/lib/posthog/server.ts`,
+kept for audit events that must not depend on the browser (today, `account_deleted`).
+
+Deleting a user (`src/actions/admin/remove-user.ts`) also deletes their PostHog person through
+`src/lib/posthog/persons.ts`. That needs `POSTHOG_PERSONAL_API_KEY`, a personal API key with the
+`person:write` scope; without it the cleanup is skipped. `scripts/verify-posthog-person-delete.sh`
+checks a key without deleting anything.
 
 Content routes are instrumented with `<TrackContentView>` from `components/analytics`, mounted
 from the server component that already fetched the record. Pass the slug and title from that same
