@@ -1,5 +1,17 @@
 # www
 
+## 4.10.1
+
+### Patch Changes
+
+- 3c09ba3: Update dependencies.
+- 9d47e9d: Remove the unused `postgres` driver. The app connects through `pg`.
+- Updated dependencies [0da40c9]
+- Updated dependencies [74e78b6]
+- Updated dependencies [efb9f59]
+- Updated dependencies [f6bc813]
+  - cadence-core@5.1.2
+
 ## 4.10.0
 
 ### Minor Changes

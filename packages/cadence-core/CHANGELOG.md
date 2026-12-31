@@ -1,5 +1,15 @@
 # cadence-core
 
+## 5.1.2
+
+### Patch Changes
+
+- 0da40c9: Update dependencies.
+- 74e78b6: Update dependencies.
+- efb9f59: Update dependencies.
+- f6bc813: Return `@tanstack/react-table` to v8. v9 removes the APIs `DataTable` uses, so the package
+  did not build.
+
 ## 5.1.1
 
 ### Patch Changes
