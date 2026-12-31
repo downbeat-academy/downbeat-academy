@@ -24,7 +24,7 @@
 	},
 	"dependencies": {
 		"@better-auth/oauth-provider": "~1.6.35",
-		"@hookform/resolvers": "^5.2.2",
+		"@hookform/resolvers": "^7.0.10",
 		"analytics": "workspace:^",
 		"auth-permissions": "workspace:^",
 		"better-auth": "~1.6.35",

@@ -18,7 +18,7 @@
 		"db:studio": "drizzle-kit studio"
 	},
 	"dependencies": {
-		"@hookform/resolvers": "^5.2.2",
+		"@hookform/resolvers": "^7.0.10",
 		"auth-permissions": "workspace:^",
 		"better-auth": "~1.6.35",
 		"cadence-core": "workspace:^",
