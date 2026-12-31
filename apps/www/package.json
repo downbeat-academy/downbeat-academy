@@ -85,7 +85,7 @@
 		"date-fns": "^4.1.0",
 		"dotenv": "^17.4.2",
 		"drizzle-orm": "^0.45.2",
-		"eslint": "^9.39.2",
+		"eslint": "^10.16.0",
 		"eslint-config-next": "^16.3.1",
 		"fathom-client": "^3.7.2",
 		"next": "^16.3.1",
