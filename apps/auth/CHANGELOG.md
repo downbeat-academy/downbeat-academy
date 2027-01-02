@@ -1,5 +1,11 @@
 # auth
 
+## 1.3.2
+
+### Patch Changes
+
+- 3e72135: Update dependencies.
+
 ## 1.3.1
 
 ### Patch Changes

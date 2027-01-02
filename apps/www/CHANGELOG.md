@@ -1,5 +1,11 @@
 # www
 
+## 4.10.2
+
+### Patch Changes
+
+- 3e72135: Update dependencies.
+
 ## 4.10.1
 
 ### Patch Changes
