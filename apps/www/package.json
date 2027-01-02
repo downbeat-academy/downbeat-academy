@@ -69,7 +69,7 @@
 		"validate:proxy": "pnpm tsx scripts/validate-proxy.ts"
 	},
 	"dependencies": {
-		"@hookform/resolvers": "^5.2.2",
+		"@hookform/resolvers": "^7.0.10",
 		"@next/bundle-analyzer": "^16.3.1",
 		"@portabletext/react": "^8.0.0",
 		"@sanity/asset-utils": "^2.3.0",
